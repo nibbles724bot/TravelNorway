@@ -44,7 +44,7 @@ function home() {
   const b = calc();
   const groups = [];
   D.DAYS.forEach((d, i) => { const g = groups.at(-1); g && g.r === d.region ? g.idx.push(i) : groups.push({ r: d.region, idx: [i] }); });
-  const sc = { oslo: 0, flam: 3, bergen: 4, alesund: 5, geiranger: 6, lofoten: 9, tromso: 12 };
+  const cover = { oslo: '1-2', flam: '4-2', bergen: '4-4', alesund: '6-2', geiranger: '7-4', lofoten: '11-1', tromso: '13-3' };
   return `<div class="home">
     <section class="hero" style="${vars('lofoten')}">${sceneBy('lofoten', '#CBE8F2')}
       <div class="hero-t"><h1>${L('挪威 14 天', '14 days in Norway')}</h1><p>${L('從奧斯陸的港邊，一路玩到不下山的太陽。', 'From the Oslo waterfront to a sun that never sets.')}</p></div>
@@ -54,7 +54,7 @@ function home() {
     <a class="budget-peek" href="#/budget"><span>${L('每人預估總花費', 'Estimated total per person')}<small>${L('含國際機票與住宿', 'Flights and lodging included')}</small></span><b>${money(b.per)}</b>${icon('next')}</a>
     <div class="h-row"><h2>${L('一路往北', 'Heading north')}</h2><a href="#/days">${L('看行程總覽', 'See the whole trip')}${icon('next')}</a></div>
     <div class="stops">${groups.map((g) => `<section class="stop" style="${vars(g.r)}">
-      <a class="stop-pic" href="#/days/${g.idx[0] + 1}" tabindex="-1" aria-hidden="true">${scene(sc[g.r], D.REGIONS[g.r].sky)}</a>
+      <figure class="stop-pic"><a href="#/days/${g.idx[0] + 1}" tabindex="-1" aria-hidden="true"><img src="photos/${PHOTOS[cover[g.r]].file}" alt="" loading="lazy" decoding="async"></a><figcaption>${credit(PHOTOS[cover[g.r]])}</figcaption></figure>
       <div class="stop-b"><h3>${t(D.REGIONS[g.r].name)}</h3><ul>${g.idx.map((i) => `<li><a href="#/days/${i + 1}"><i>${i + 1}</i><span>${t(D.DAYS[i].title)}</span></a></li>`).join('')}</ul></div></section>`).join('')}</div>
   </div>`;
 }
@@ -72,9 +72,10 @@ function overview() {
       <span class="ov-x">${icon(k)}<span>${t(mv)}</span></span><span class="ov-x">${icon('sleep')}<span>${t(D.DAYS[i].stay)}</span></span></a></li>`).join('')}</ol></div>`;
 }
 
+const credit = (p) => `<a href="${esc(p.source)}" target="_blank" rel="noopener">${L('攝影', 'Photo')}: ${esc(p.author)}</a>, ${p.licenseUrl ? `<a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a>` : esc(p.license)}`;
 const photo = (key, alt) => {
   const p = PHOTOS[key]; if (!p) return '';
-  return `<figure class="ph"><img src="photos/${p.file}" width="${p.w}" height="${p.h}" alt="${esc(p.note ? t(p.note) : alt)}" loading="lazy" decoding="async"><figcaption>${p.note ? `<b>${t(p.note)}</b>` : ''}<a href="${esc(p.source)}" target="_blank" rel="noopener">${L('攝影', 'Photo')}: ${esc(p.author)}</a>${p.licenseUrl ? `, <a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a>` : `, ${esc(p.license)}`}</figcaption></figure>`;
+  return `<figure class="ph"><img src="photos/${p.file}" width="${p.w}" height="${p.h}" alt="${esc(p.note ? t(p.note) : alt)}" loading="lazy" decoding="async"><figcaption>${p.note ? `<b>${t(p.note)}</b>` : ''}${credit(p)}</figcaption></figure>`;
 };
 
 function day(i) {
