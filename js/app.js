@@ -21,10 +21,10 @@ const L = (zh, en) => [zh, en][st.lang];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const locale = () => L('zh-TW', 'en-GB');
 const dateOf = (i) => { const [y, m, d] = st.start.split('-').map(Number); return new Date(y, m - 1, d + i); };
-const fmt = (i, o) => new Intl.DateTimeFormat(locale(), o).format(dateOf(i));
+const fmt = (i, o) => !st.start ? '' : new Intl.DateTimeFormat(locale(), o).format(dateOf(i));
 const longDate = (i) => fmt(i, { month: 'long', day: 'numeric', weekday: 'short' });
-const daysUntil = () => { const n = new Date(); return Math.round((dateOf(0) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5); };
-const tripDay = () => { const n = -daysUntil(); return n >= 0 && n < D.DAYS.length ? n : 0; };
+const daysUntil = () => { if (!st.start) return null; const n = new Date(); return Math.round((dateOf(0) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5); };
+const tripDay = () => { const n = -daysUntil(); return st.start && n >= 0 && n < D.DAYS.length ? n : 0; };
 const vars = (r) => `--sky:${D.REGIONS[r].sky};--deep:${D.REGIONS[r].deep}`;
 const maps = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
@@ -38,7 +38,8 @@ const ic = (n) => n === 'coin' ? coin : icon(n);
 /* ---------- views ---------- */
 function home() {
   const n = daysUntil();
-  const count = n > 0 ? `<b>${n}</b><span>${L('天後出發', n === 1 ? 'day to go' : 'days to go')}</span>`
+  const count = n === null ? `<b class="tbd">${L('日期未定', 'No date yet')}</b>`
+    : n > 0 ? `<b>${n}</b><span>${L('天後出發', n === 1 ? 'day to go' : 'days to go')}</span>`
     : n > -D.DAYS.length ? `<b>${L(`第 ${1 - n} 天`, `Day ${1 - n}`)}</b><span>${L('正在挪威', 'You are in Norway')}</span>`
       : `<b>${L('回家了', 'Home')}</b><span>${L('下次再來', 'Until next time')}</span>`;
   const b = calc();
@@ -50,7 +51,7 @@ function home() {
       <div class="hero-t"><h1>${L('挪威 14 天', '14 days in Norway')}</h1><p>${L('從奧斯陸的港邊，一路玩到不下山的太陽。', 'From the Oslo waterfront to a sun that never sets.')}</p></div>
     </section>
     <section class="count"><div class="count-n">${count}</div>
-      <label class="date"><span>${L('出發日', 'Start date')}</span><b aria-hidden="true">${icon('days')}${fmt(0, { year: 'numeric', month: st.lang ? 'short' : 'long', day: 'numeric' })}</b><input type="date" id="start" value="${st.start}" required></label></section>
+      <label class="date"><span>${L('出發日', 'Start date')}</span><b aria-hidden="true">${icon('days')}${fmt(0, { year: 'numeric', month: st.lang ? 'short' : 'long', day: 'numeric' }) || L('選擇日期', 'Pick a date')}</b><input type="date" id="start" value="${st.start}"></label></section>
     <a class="budget-peek" href="#/budget"><span>${L('每人預估總花費', 'Estimated total per person')}<small>${L('含國際機票與住宿', 'Flights and lodging included')}</small></span><b>${money(b.per)}</b>${icon('next')}</a>
     <div class="h-row"><h2>${L('一路往北', 'Heading north')}</h2><a href="#/days">${L('看行程總覽', 'See the whole trip')}${icon('next')}</a></div>
     <div class="stops">${groups.map((g) => `<section class="stop" style="${vars(g.r)}">
@@ -59,15 +60,15 @@ function home() {
   </div>`;
 }
 
-const strip = (i) => `<nav class="strip" aria-label="${L('選擇日期', 'Choose a day')}"><a class="all" href="#/days" ${i < 0 ? 'aria-current="page"' : ''}>${icon('check')}<small>${L('總覽', 'All')}</small></a>${D.DAYS.map((x, j) => `<a href="#/days/${j + 1}" style="${vars(x.region)}" ${j === i ? 'aria-current="page"' : ''} aria-label="${L(`第 ${j + 1} 天`, `Day ${j + 1}`)}, ${longDate(j)}"><b>${j + 1}</b><small>${fmt(j, { month: 'numeric', day: 'numeric' })}</small></a>`).join('')}</nav>`;
+const strip = (i) => `<nav class="strip" aria-label="${L('選擇日期', 'Choose a day')}"><a class="all" href="#/days" ${i < 0 ? 'aria-current="page"' : ''}>${icon('check')}<small>${L('總覽', 'All')}</small></a>${D.DAYS.map((x, j) => `<a href="#/days/${j + 1}" style="${vars(x.region)}" ${j === i ? 'aria-current="page"' : ''} aria-label="${L(`第 ${j + 1} 天`, `Day ${j + 1}`)}${st.start ? `, ${longDate(j)}` : ''}"><b>${j + 1}</b>${st.start ? `<small>${fmt(j, { month: 'numeric', day: 'numeric' })}</small>` : ''}</a>`).join('')}</nav>`;
 
 function overview() {
-  const today = -daysUntil();
+  const today = st.start ? -daysUntil() : -1;
   return `<div class="ov">${strip(-1)}
-    <header class="ov-h"><h1>${L('行程總覽', 'The whole trip')}</h1><p>${longDate(0)} ${L('到', 'to')} ${longDate(D.DAYS.length - 1)}</p></header>
-    <div class="ov-cols" aria-hidden="true"><span>${L('日期', 'Date')}</span><span>${L('地點與重點', 'Place and highlights')}</span><span>${L('交通', 'Transport')}</span><span>${L('住宿', 'Stay')}</span></div>
+    <header class="ov-h"><h1>${L('行程總覽', 'The whole trip')}</h1><p>${st.start ? `${longDate(0)} ${L('到', 'to')} ${longDate(D.DAYS.length - 1)}` : L('14 天，出發日未定', '14 days, start date not set')}</p></header>
+    <div class="ov-cols" aria-hidden="true"><span>${st.start ? L('日期', 'Date') : L('天數', 'Day')}</span><span>${L('地點與重點', 'Place and highlights')}</span><span>${L('交通', 'Transport')}</span><span>${L('住宿', 'Stay')}</span></div>
     <ol class="ov-l">${D.OVERVIEW.map(([place, hi, k, mv], i) => `<li style="${vars(D.DAYS[i].region)}"><a href="#/days/${i + 1}">
-      <span class="ov-d"><b>${i + 1}</b><span>${fmt(i, { month: 'numeric', day: 'numeric' })}<small>${fmt(i, { weekday: 'short' })}</small></span></span>
+      <span class="ov-d"><b>${i + 1}</b>${st.start ? `<span>${fmt(i, { month: 'numeric', day: 'numeric' })}<small>${fmt(i, { weekday: 'short' })}</small></span>` : ''}</span>
       <span class="ov-m"><b>${t(place)}${i === today ? `<em>${L('今天', 'Today')}</em>` : ''}</b><span>${t(hi)}</span></span>
       <span class="ov-x">${icon(k)}<span>${t(mv)}</span></span><span class="ov-x">${icon('sleep')}<span>${t(D.DAYS[i].stay)}</span></span></a></li>`).join('')}</ol></div>`;
 }
@@ -202,7 +203,7 @@ document.addEventListener('input', (e) => {
 });
 document.addEventListener('change', (e) => {
   const x = e.target;
-  if (x.id === 'start' && x.value) { save('start', x.value); render(); $('#start').focus({ preventScroll: true }); }
+  if (x.id === 'start') { save('start', x.value); render(); $('#start').focus({ preventScroll: true }); }
   else if (x.dataset.c) { st.done[x.dataset.c] = x.checked; store.set('done', st.done); const a = D.CHECKS.flatMap((c) => c.items), n = a.filter((i) => st.done[i[0]]).length; $('#pt').textContent = progText(n, a.length); $('#pb').style.width = n / a.length * 100 + '%'; }
 });
 let sx = 0, sy = 0, sw = false;

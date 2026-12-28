@@ -1,6 +1,6 @@
 // Always ask the server first (skipping the browser's own 10-minute cache), use the saved copy when offline.
 // Bump C whenever the site changes: open pages then reload themselves into the new version.
-const C = 'norway14-v4';
+const C = 'norway14-v5';
 const FILES = ['./', 'css/style.css', 'js/app.js', 'js/data.js', 'js/map-data.js', 'js/photos.js', 'js/scenes.js', 'fonts/huninn-subset.woff2', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(C).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil((async () => {

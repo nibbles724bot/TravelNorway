@@ -1,5 +1,5 @@
 // Every visible string is a [繁中, English] pair. Edit the trip here.
-export const DEFAULT_START = '2027-06-12';
+export const DEFAULT_START = ''; // 'YYYY-MM-DD', or empty while the date is undecided
 
 export const REGIONS = {
   oslo:      { name: ['奧斯陸', 'Oslo'], sky: '#BFE3F2', deep: '#2B5D8A' },
