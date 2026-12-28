@@ -31,4 +31,4 @@ python3 -m http.server 8000
 
 預算是 2026 年 12 月整理的估算，並非報價。Budget figures are estimates from December 2026, not quotes.
 
-字型 / Font: [Huninn 粉圓](https://github.com/justfont/Huninn), SIL OFL 1.1 (`fonts/OFL.txt`). 地圖 / Map: Natural Earth, public domain.
+字型 / Font: [Huninn 粉圓](https://github.com/justfont/Huninn), SIL OFL 1.1 (`fonts/OFL.txt`). 照片 / Photos: Wikimedia Commons，作者與授權標示在每張照片下方 / author and licence shown under each photo (`js/photos.js`). 地圖 / Map: Natural Earth, public domain.

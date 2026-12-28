@@ -74,7 +74,7 @@ function overview() {
 
 const photo = (key, alt) => {
   const p = PHOTOS[key]; if (!p) return '';
-  return `<figure class="ph"><img src="photos/${p.file}" width="${p.w}" height="${p.h}" alt="${esc(alt)}" loading="lazy" decoding="async"><figcaption><a href="${esc(p.source)}" target="_blank" rel="noopener">${L('攝影', 'Photo')}: ${esc(p.author)}</a>${p.licenseUrl ? `, <a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a>` : `, ${esc(p.license)}`}</figcaption></figure>`;
+  return `<figure class="ph"><img src="photos/${p.file}" width="${p.w}" height="${p.h}" alt="${esc(p.note ? t(p.note) : alt)}" loading="lazy" decoding="async"><figcaption>${p.note ? `<b>${t(p.note)}</b>` : ''}<a href="${esc(p.source)}" target="_blank" rel="noopener">${L('攝影', 'Photo')}: ${esc(p.author)}</a>${p.licenseUrl ? `, <a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a>` : `, ${esc(p.license)}`}</figcaption></figure>`;
 };
 
 function day(i) {

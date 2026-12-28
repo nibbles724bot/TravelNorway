@@ -55,7 +55,7 @@ def info(page, width):
     i = page['imageinfo'][0]; m = i.get('extmetadata', {})
     clean = lambda k: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', m.get(k, {}).get('value', '')))).strip()
     return {'title': page['title'], 'w': i['width'], 'h': i['height'], 'mime': i['mime'], 'thumb': (i.get('thumburl') or i['url']).split('?')[0].replace('thumb.wikimedia.org', 'upload.wikimedia.org'), 'source': i['descriptionurl'],
-            'author': clean('Artist')[:80] or 'Unknown', 'license': clean('LicenseShortName'), 'licenseUrl': clean('LicenseUrl'), 'desc': clean('ImageDescription')[:160]}
+            'author': clean('Artist')[:80] or 'Unknown (check the file page by hand)', 'license': clean('LicenseShortName'), 'licenseUrl': clean('LicenseUrl'), 'desc': clean('ImageDescription')[:160]}
 
 def search(q, n=6):
     r = api(generator='search', gsrsearch=q + ' filetype:bitmap', gsrnamespace=6, gsrlimit=40, iiurlwidth=330, **PROP)
@@ -80,7 +80,7 @@ def main():
         c = db[k][int(n)]
         im = Image.open(io.BytesIO(get(c['thumb'].replace('/330px-', '/960px-')))).convert('RGB')
         im.save(ROOT / f'photos/{k}.webp', quality=76, method=6)
-        d[k] = {'file': f'{k}.webp', 'w': im.width, 'h': im.height, **{x: c[x] for x in ('author', 'license', 'licenseUrl', 'source')}}
+        d[k] = {**({'note': d[k]['note']} if d.get(k, {}).get('note') else {}), 'file': f'{k}.webp', 'w': im.width, 'h': im.height, **{x: c[x] for x in ('author', 'license', 'licenseUrl', 'source')}}
     d = dict(sorted(d.items(), key=lambda x: [int(v) for v in x[0].split('-')]))
     js.write_text(head + json.dumps(d, ensure_ascii=False, indent=1) + ';\n'); print(len(d), 'photos')
 
