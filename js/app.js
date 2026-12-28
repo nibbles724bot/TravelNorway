@@ -49,19 +49,32 @@ function home() {
       <div class="hero-t"><h1>${L('挪威 14 天', '14 days in Norway')}</h1><p>${L('從奧斯陸的港邊，一路玩到不下山的太陽。', 'From the Oslo waterfront to a sun that never sets.')}</p></div>
     </section>
     <section class="count"><div class="count-n">${count}</div>
-      <label class="date"><span>${L('出發日', 'Start date')}</span><input type="date" id="start" value="${st.start}" required></label></section>
+      <label class="date"><span>${L('出發日', 'Start date')}</span><b aria-hidden="true">${icon('days')}${fmt(0, { year: 'numeric', month: st.lang ? 'short' : 'long', day: 'numeric' })}</b><input type="date" id="start" value="${st.start}" required></label></section>
     <a class="budget-peek" href="#/budget"><span>${L('每人預估總花費', 'Estimated total per person')}<small>${L('含國際機票與住宿', 'Flights and lodging included')}</small></span><b>${money(b.per)}</b>${icon('next')}</a>
-    <h2>${L('一路往北', 'Heading north')}</h2>
+    <div class="h-row"><h2>${L('一路往北', 'Heading north')}</h2><a href="#/days">${L('看行程總覽', 'See the whole trip')}${icon('next')}</a></div>
     <div class="stops">${groups.map((g) => `<section class="stop" style="${vars(g.r)}">
       <a class="stop-pic" href="#/days/${g.idx[0] + 1}" tabindex="-1" aria-hidden="true">${scene(sc[g.r], D.REGIONS[g.r].sky)}</a>
       <div class="stop-b"><h3>${t(D.REGIONS[g.r].name)}</h3><ul>${g.idx.map((i) => `<li><a href="#/days/${i + 1}"><i>${i + 1}</i><span>${t(D.DAYS[i].title)}</span></a></li>`).join('')}</ul></div></section>`).join('')}</div>
   </div>`;
 }
 
+const strip = (i) => `<nav class="strip" aria-label="${L('選擇日期', 'Choose a day')}"><a class="all" href="#/days" ${i < 0 ? 'aria-current="page"' : ''}>${icon('check')}<small>${L('總覽', 'All')}</small></a>${D.DAYS.map((x, j) => `<a href="#/days/${j + 1}" style="${vars(x.region)}" ${j === i ? 'aria-current="page"' : ''} aria-label="${L(`第 ${j + 1} 天`, `Day ${j + 1}`)}, ${longDate(j)}"><b>${j + 1}</b><small>${fmt(j, { month: 'numeric', day: 'numeric' })}</small></a>`).join('')}</nav>`;
+
+function overview() {
+  const today = -daysUntil();
+  return `<div class="ov">${strip(-1)}
+    <header class="ov-h"><h1>${L('行程總覽', 'The whole trip')}</h1><p>${longDate(0)} ${L('到', 'to')} ${longDate(D.DAYS.length - 1)}</p></header>
+    <div class="ov-cols" aria-hidden="true"><span>${L('日期', 'Date')}</span><span>${L('地點與重點', 'Place and highlights')}</span><span>${L('交通', 'Transport')}</span><span>${L('住宿', 'Stay')}</span></div>
+    <ol class="ov-l">${D.OVERVIEW.map(([place, hi, k, mv], i) => `<li style="${vars(D.DAYS[i].region)}"><a href="#/days/${i + 1}">
+      <span class="ov-d"><b>${i + 1}</b><span>${fmt(i, { month: 'numeric', day: 'numeric' })}<small>${fmt(i, { weekday: 'short' })}</small></span></span>
+      <span class="ov-m"><b>${t(place)}${i === today ? `<em>${L('今天', 'Today')}</em>` : ''}</b><span>${t(hi)}</span></span>
+      <span class="ov-x">${icon(k)}<span>${t(mv)}</span></span><span class="ov-x">${icon('sleep')}<span>${t(D.DAYS[i].stay)}</span></span></a></li>`).join('')}</ol></div>`;
+}
+
 function day(i) {
   const d = D.DAYS[i], r = D.REGIONS[d.region], key = 'd' + (i + 1);
   return `<div class="day" style="${vars(d.region)}">
-    <nav class="strip" aria-label="${L('選擇日期', 'Choose a day')}">${D.DAYS.map((x, j) => `<a href="#/days/${j + 1}" style="${vars(x.region)}" ${j === i ? 'aria-current="page"' : ''} aria-label="${L(`第 ${j + 1} 天`, `Day ${j + 1}`)}, ${longDate(j)}"><b>${j + 1}</b><small>${fmt(j, { month: 'numeric', day: 'numeric' })}</small></a>`).join('')}</nav>
+    ${strip(i)}
     <article class="sheet" id="sheet">
       <header class="day-h">${scene(i, r.sky)}<div class="day-t"><p>${L(`第 ${i + 1} 天`, `Day ${i + 1}`)}<span>${longDate(i)}</span></p><h1>${t(d.title)}</h1></div></header>
       <p class="lead">${t(d.note)}</p>
@@ -145,16 +158,17 @@ function parse() { const [, tab = 'home', arg] = location.hash.split('/'); retur
 function render() {
   const { tab, arg } = parse();
   let i = parseInt(arg, 10) - 1; if (!(i >= 0 && i < D.DAYS.length)) i = tripDay();
+  const all = tab === 'days' && !arg;
   document.documentElement.lang = L('zh-Hant-TW', 'en');
   const name = t(TABS.find((x) => x[0] === tab)[1]);
-  document.title = tab === 'home' ? L('挪威 14 天', '14 days in Norway') : `${tab === 'days' ? L(`第 ${i + 1} 天`, `Day ${i + 1}`) : name} · ${L('挪威 14 天', '14 days in Norway')}`;
+  document.title = tab === 'home' ? L('挪威 14 天', '14 days in Norway') : `${all ? L('行程總覽', 'The whole trip') : tab === 'days' ? L(`第 ${i + 1} 天`, `Day ${i + 1}`) : name} · ${L('挪威 14 天', '14 days in Norway')}`;
   $('#brand').innerHTML = `<svg viewBox="-34 -46 68 96" aria-hidden="true">${puffin(0, 0)}</svg><span>${L('挪威 14 天', 'Norway 14')}</span>`;
   $('#tabs').setAttribute('aria-label', L('主選單', 'Main'));
   $('#tabs').innerHTML = TABS.map(([k, l]) => `<a href="#/${k}" ${k === tab ? 'aria-current="page"' : ''}>${ic(TABICON[k])}<span>${t(l)}</span></a>`).join('');
   document.querySelectorAll('#lang button').forEach((b, j) => b.setAttribute('aria-pressed', j === st.lang));
   const strip = $('.strip')?.scrollLeft || 0;
   const v = $('#view');
-  v.innerHTML = tab === 'days' ? day(i) : tab === 'map' ? mapView() : tab === 'budget' ? budget() : tab === 'prep' ? prep(arg) : home();
+  v.innerHTML = tab === 'days' ? (all ? overview() : day(i)) : tab === 'map' ? mapView() : tab === 'budget' ? budget() : tab === 'prep' ? prep(arg) : home();
   const s = $('.strip');
   if (s) { s.scrollLeft = strip; const c = $('[aria-current]', s); s.scrollTo({ left: c.offsetLeft - s.clientWidth / 2 + c.clientWidth / 2, behavior: 'auto' }); }
   const now = location.hash;
@@ -163,6 +177,7 @@ function render() {
 const refreshBudget = () => { const open = new Set([...document.querySelectorAll('#res details[open]')].map((d) => d.dataset.id)); $('#res').innerHTML = results(); document.querySelectorAll('#res details').forEach((d) => { d.open = open.has(d.dataset.id); }); };
 
 document.addEventListener('click', (e) => {
+  if (e.target.id === 'start') { try { e.target.showPicker(); } catch { /* older browsers open it themselves */ } return; }
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.lang) { save('lang', +b.dataset.lang); render(); }
   else if (b.dataset.p) { save('people', Math.min(4, Math.max(1, st.people + +b.dataset.p))); $('#ppl').textContent = st.people; $('[data-p="-1"]').disabled = st.people <= 1; $('[data-p="1"]').disabled = st.people >= 4; refreshBudget(); }
@@ -176,7 +191,7 @@ document.addEventListener('input', (e) => {
 });
 document.addEventListener('change', (e) => {
   const x = e.target;
-  if (x.id === 'start' && x.value) { save('start', x.value); render(); }
+  if (x.id === 'start' && x.value) { save('start', x.value); render(); $('#start').focus({ preventScroll: true }); }
   else if (x.dataset.c) { st.done[x.dataset.c] = x.checked; store.set('done', st.done); const a = D.CHECKS.flatMap((c) => c.items), n = a.filter((i) => st.done[i[0]]).length; $('#pt').textContent = progText(n, a.length); $('#pb').style.width = n / a.length * 100 + '%'; }
 });
 let sx = 0, sy = 0, sw = false;

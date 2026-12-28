@@ -284,3 +284,21 @@ export const PHRASES = [
   ['Kos deg', ['好好享受', 'Enjoy yourself'], 'KOOS dye'],
 ];
 export const SOS = [['112', ['警察', 'Police']], ['113', ['救護車', 'Ambulance']], ['110', ['消防', 'Fire']]];
+
+// One row per day for the overview page: place, highlights, transport icon, transport text. Lodging comes from DAYS[].stay.
+export const OVERVIEW = [
+  [['奧斯陸', 'Oslo'], ['歌劇院屋頂、港邊晚餐', 'Opera House roof, harbour dinner'], 'train', ['機場火車 20 到 25 分鐘', 'Airport train, 20 to 25 min']],
+  [['奧斯陸', 'Oslo'], ['維格蘭雕塑公園、弗拉姆號、孟克美術館', 'Vigeland Park, Fram Museum, MUNCH'], 'boat', ['市區電車與渡輪', 'City tram and ferry']],
+  [['奧斯陸到弗洛姆', 'Oslo to Flåm'], ['弗洛姆高山鐵路、Brekkefossen 瀑布', 'Flåm Railway, Brekkefossen waterfall'], 'train', ['火車約 6 小時', 'Trains, about 6 h']],
+  [['弗洛姆到卑爾根', 'Flåm to Bergen'], ['Stegastein 觀景台、納柔依峽灣遊船', 'Stegastein viewpoint, Nærøyfjord cruise'], 'boat', ['船 2 小時，再轉巴士和火車', 'Boat 2 h, then bus and train']],
+  [['卑爾根', 'Bergen'], ['Fløyen 山纜車、魚市場、肉桂捲', 'Fløyen funicular, fish market, cinnamon buns'], 'hike', ['步行就夠', 'All on foot']],
+  [['卑爾根到奧勒松', 'Bergen to Ålesund'], ['新藝術小鎮、Aksla 觀景台、Alnes 燈塔', 'Art Nouveau streets, Aksla, Alnes lighthouse'], 'plane', ['飛機 50 分鐘，取車', 'Flight 50 min, collect car']],
+  [['奧勒松到蓋朗厄爾', 'Ålesund to Geiranger'], ['老鷹之路、峽灣獨木舟、Flydalsjuvet', 'Eagle Road, fjord kayaking, Flydalsjuvet'], 'car', ['自駕約 2.5 小時', 'Drive about 2.5 h']],
+  [['蓋朗厄爾到奧勒松', 'Geiranger to Ålesund'], ['Dalsnibba 觀景台、七姊妹瀑布', 'Dalsnibba viewpoint, Seven Sisters falls'], 'car', ['渡輪 65 分鐘，自駕約 2 小時', 'Ferry 65 min, drive about 2 h']],
+  [['奧勒松到斯沃爾韋爾', 'Ålesund to Svolvær'], ['飛進北極圈、Laukvik 午夜太陽', 'Into the Arctic, midnight sun at Laukvik'], 'plane', ['飛機 4 到 6 小時，自駕約 3 小時', 'Flights 4 to 6 h, drive about 3 h']],
+  [['斯沃爾韋爾到 Reine', 'Svolvær to Reine'], ['Henningsvær、維京博物館、Haukland 海灘', 'Henningsvær, Viking Museum, Haukland beach'], 'car', ['自駕約 2 小時', 'Drive about 2 h']],
+  [['Reine 到斯沃爾韋爾', 'Reine to Svolvær'], ['Reinebringen 登山、Å 村、Nusfjord', 'Reinebringen hike, Å village, Nusfjord'], 'car', ['自駕約 2 小時', 'Drive about 2 h']],
+  [['斯沃爾韋爾到特羅姆瑟', 'Svolvær to Tromsø'], ['北極公路、Balsfjord 沿岸', 'The Arctic road, along the Balsfjord'], 'car', ['自駕 6.5 到 7 小時，還車', 'Drive 6.5 to 7 h, return car']],
+  [['特羅姆瑟', 'Tromsø'], ['極地博物館、北極大教堂、纜車看午夜太陽', 'Polar Museum, Arctic Cathedral, midnight sun by cable car'], 'hike', ['步行與公車', 'On foot and by bus']],
+  [['特羅姆瑟回台灣', 'Tromsø to Taiwan'], ['最後一份鬆餅、伴手禮', 'One last waffle, souvenirs'], 'plane', ['經奧斯陸轉機，隔天抵達', 'Via Oslo, arriving next day']],
+];
