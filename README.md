@@ -26,7 +26,7 @@ python3 -m http.server 8000
 ## 修改 / Edit
 
 - 行程、清單、預算數字 / trip, checklists, budget: `js/data.js`
-- 插圖 / illustrations: `js/scenes.js`
+- 海鸚與圖示 / puffin and icons: `js/scenes.js`
 - 加了新的中文字後重建字型 / rebuild the font after adding new characters: `tools/subset-font.sh`
 
 預算是 2026 年 12 月整理的估算，並非報價。Budget figures are estimates from December 2026, not quotes.

@@ -1,7 +1,7 @@
 import * as D from './data.js';
 import { MAP } from './map-data.js';
 import { PHOTOS } from './photos.js';
-import { scene, sceneBy, puffin, icon } from './scenes.js';
+import { puffin, icon } from './scenes.js';
 
 const store = {
   get(k, d) { try { const v = localStorage.getItem('no14.' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
@@ -46,7 +46,7 @@ function home() {
   D.DAYS.forEach((d, i) => { const g = groups.at(-1); g && g.r === d.region ? g.idx.push(i) : groups.push({ r: d.region, idx: [i] }); });
   const cover = { oslo: '1-2', flam: '4-2', bergen: '4-4', alesund: '6-2', geiranger: '7-4', lofoten: '11-1', tromso: '13-3' };
   return `<div class="home">
-    <section class="hero" style="${vars('lofoten')}">${sceneBy('lofoten', '#CBE8F2')}
+    <section class="hero">${banner('10-4')}
       <div class="hero-t"><h1>${L('挪威 14 天', '14 days in Norway')}</h1><p>${L('從奧斯陸的港邊，一路玩到不下山的太陽。', 'From the Oslo waterfront to a sun that never sets.')}</p></div>
     </section>
     <section class="count"><div class="count-n">${count}</div>
@@ -54,7 +54,7 @@ function home() {
     <a class="budget-peek" href="#/budget"><span>${L('每人預估總花費', 'Estimated total per person')}<small>${L('含國際機票與住宿', 'Flights and lodging included')}</small></span><b>${money(b.per)}</b>${icon('next')}</a>
     <div class="h-row"><h2>${L('一路往北', 'Heading north')}</h2><a href="#/days">${L('看行程總覽', 'See the whole trip')}${icon('next')}</a></div>
     <div class="stops">${groups.map((g) => `<section class="stop" style="${vars(g.r)}">
-      <figure class="stop-pic"><a href="#/days/${g.idx[0] + 1}" tabindex="-1" aria-hidden="true"><img src="photos/${PHOTOS[cover[g.r]].file}" alt="" loading="lazy" decoding="async"></a><figcaption>${credit(PHOTOS[cover[g.r]])}</figcaption></figure>
+      <figure class="stop-pic"><a href="#/days/${g.idx[0] + 1}" tabindex="-1" aria-hidden="true"><img src="photos/${PHOTOS[cover[g.r]].file}" alt="" loading="lazy" decoding="async"></a><figcaption class="cr">${credit(PHOTOS[cover[g.r]])}</figcaption></figure>
       <div class="stop-b"><h3>${t(D.REGIONS[g.r].name)}</h3><ul>${g.idx.map((i) => `<li><a href="#/days/${i + 1}"><i>${i + 1}</i><span>${t(D.DAYS[i].title)}</span></a></li>`).join('')}</ul></div></section>`).join('')}</div>
   </div>`;
 }
@@ -73,17 +73,20 @@ function overview() {
 }
 
 const credit = (p) => `<a href="${esc(p.source)}" target="_blank" rel="noopener">${L('攝影', 'Photo')}: ${esc(p.author)}</a>, ${p.licenseUrl ? `<a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a>` : esc(p.license)}`;
+// Large photo with its credit laid over the corner. Decorative: the heading beside it names the place.
+const banner = (key) => `<figure class="ban"><img src="photos/${PHOTOS[key].file}" alt="" decoding="async"><figcaption class="cr">${credit(PHOTOS[key])}</figcaption></figure>`;
+const DAY_COVER = ['1-2', '2-1', '3-2', '4-2', '4-4', '6-2', '7-2', '7-4', '9-4', '10-3', '11-1', '12-3', '13-3', '14-3'];
 const photo = (key, alt) => {
   const p = PHOTOS[key]; if (!p) return '';
   return `<figure class="ph"><img src="photos/${p.file}" width="${p.w}" height="${p.h}" alt="${esc(p.note ? t(p.note) : alt)}" loading="lazy" decoding="async"><figcaption>${p.note ? `<b>${t(p.note)}</b>` : ''}${credit(p)}</figcaption></figure>`;
 };
 
 function day(i) {
-  const d = D.DAYS[i], r = D.REGIONS[d.region], key = 'd' + (i + 1);
+  const d = D.DAYS[i], key = 'd' + (i + 1);
   return `<div class="day" style="${vars(d.region)}">
     ${strip(i)}
     <article class="sheet" id="sheet">
-      <header class="day-h">${scene(i, r.sky)}<div class="day-t"><p>${L(`第 ${i + 1} 天`, `Day ${i + 1}`)}<span>${longDate(i)}</span></p><h1>${t(d.title)}</h1></div></header>
+      <header class="day-h">${banner(DAY_COVER[i])}<div class="day-t"><p>${L(`第 ${i + 1} 天`, `Day ${i + 1}`)}<span>${longDate(i)}</span></p><h1>${t(d.title)}</h1></div></header>
       <p class="lead">${t(d.note)}</p>
       <ol class="line">${d.items.map(([tm, en, k, a, b, q], j) => `<li><span class="dot">${icon(k)}</span><div class="ev"><time>${st.lang && en ? en : tm}</time><h2>${t(a)}</h2>${photo(`${i + 1}-${j + 1}`, t(a))}<p>${t(b)}</p><a class="go" href="${maps(q)}" target="_blank" rel="noopener" aria-label="${L('在 Google 地圖開啟', 'Open in Google Maps')}: ${esc(t(a))}">${icon('map')}${L('地圖', 'Map')}</a></div></li>`).join('')}</ol>
       <div class="stay">${icon('sleep')}<span>${L('今晚住', 'Tonight')}</span><b>${t(d.stay)}</b></div>
