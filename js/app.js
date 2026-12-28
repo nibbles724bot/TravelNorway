@@ -1,5 +1,6 @@
 import * as D from './data.js';
 import { MAP } from './map-data.js';
+import { PHOTOS } from './photos.js';
 import { scene, sceneBy, puffin, icon } from './scenes.js';
 
 const store = {
@@ -71,6 +72,11 @@ function overview() {
       <span class="ov-x">${icon(k)}<span>${t(mv)}</span></span><span class="ov-x">${icon('sleep')}<span>${t(D.DAYS[i].stay)}</span></span></a></li>`).join('')}</ol></div>`;
 }
 
+const photo = (key, alt) => {
+  const p = PHOTOS[key]; if (!p) return '';
+  return `<figure class="ph"><img src="photos/${p.file}" width="${p.w}" height="${p.h}" alt="${esc(alt)}" loading="lazy" decoding="async"><figcaption><a href="${esc(p.source)}" target="_blank" rel="noopener">${L('攝影', 'Photo')}: ${esc(p.author)}</a>${p.licenseUrl ? `, <a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a>` : `, ${esc(p.license)}`}</figcaption></figure>`;
+};
+
 function day(i) {
   const d = D.DAYS[i], r = D.REGIONS[d.region], key = 'd' + (i + 1);
   return `<div class="day" style="${vars(d.region)}">
@@ -78,7 +84,7 @@ function day(i) {
     <article class="sheet" id="sheet">
       <header class="day-h">${scene(i, r.sky)}<div class="day-t"><p>${L(`第 ${i + 1} 天`, `Day ${i + 1}`)}<span>${longDate(i)}</span></p><h1>${t(d.title)}</h1></div></header>
       <p class="lead">${t(d.note)}</p>
-      <ol class="line">${d.items.map(([tm, en, k, a, b, q]) => `<li><span class="dot">${icon(k)}</span><div class="ev"><time>${st.lang && en ? en : tm}</time><h2>${t(a)}</h2><p>${t(b)}</p><a class="go" href="${maps(q)}" target="_blank" rel="noopener" aria-label="${L('在 Google 地圖開啟', 'Open in Google Maps')}: ${esc(t(a))}">${icon('map')}${L('地圖', 'Map')}</a></div></li>`).join('')}</ol>
+      <ol class="line">${d.items.map(([tm, en, k, a, b, q], j) => `<li><span class="dot">${icon(k)}</span><div class="ev"><time>${st.lang && en ? en : tm}</time><h2>${t(a)}</h2>${photo(`${i + 1}-${j + 1}`, t(a))}<p>${t(b)}</p><a class="go" href="${maps(q)}" target="_blank" rel="noopener" aria-label="${L('在 Google 地圖開啟', 'Open in Google Maps')}: ${esc(t(a))}">${icon('map')}${L('地圖', 'Map')}</a></div></li>`).join('')}</ol>
       <div class="stay">${icon('sleep')}<span>${L('今晚住', 'Tonight')}</span><b>${t(d.stay)}</b></div>
       <aside class="tip"><svg viewBox="-34 -46 68 96" aria-hidden="true">${puffin(0, 0)}</svg><p>${t(d.tip)}</p></aside>
       <label class="note"><span>${L('我的筆記', 'My notes')}</span><textarea id="note" data-k="${key}" rows="3" placeholder="${L('訂位代號、想吃的店…', 'Booking codes, places to try…')}">${esc(st.notes[key] || '')}</textarea></label>
