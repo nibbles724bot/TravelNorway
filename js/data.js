@@ -187,16 +187,16 @@ export const LEGS = [
   ['evenes', 'svolvaer', 'car', 9, 7], ['svolvaer', 'reine', 'car', 10, 4],
   ['svolvaer', 'narvik', 'car', 12, 9], ['narvik', 'tromso', 'car', 12, 8],
 ];
-// label offset + anchor
+// label offset + anchor, tag = day badge (above the label when up)
 export const STOPS = [
-  { pt: 'oslo', region: 'oslo', day: 1, days: '1–2', label: ['奧斯陸', 'Oslo'], dx: 14, dy: 5 },
-  { pt: 'flam', region: 'flam', day: 3, days: '3', label: ['弗洛姆', 'Flåm'], dx: 12, dy: -8 },
-  { pt: 'bergen', region: 'bergen', day: 5, days: '4–5', label: ['卑爾根', 'Bergen'], dx: -2, dy: 26, anchor: 'middle' },
-  { pt: 'alesund', region: 'alesund', day: 6, days: '6、8', label: ['奧勒松', 'Ålesund'], dx: -6, dy: -13, anchor: 'end' },
-  { pt: 'geiranger', region: 'geiranger', day: 7, days: '7', label: ['蓋朗厄爾', 'Geiranger'], dx: 14, dy: 10 },
-  { pt: 'svolvaer', region: 'lofoten', day: 9, days: '9、11', label: ['斯沃爾韋爾', 'Svolvær'], dx: -6, dy: -13, anchor: 'end' },
-  { pt: 'reine', region: 'lofoten', day: 10, days: '10', label: ['Reine', 'Reine'], dx: -13, dy: 8, anchor: 'end' },
-  { pt: 'tromso', region: 'tromso', day: 13, days: '12–14', label: ['特羅姆瑟', 'Tromsø'], dx: -13, dy: 0, anchor: 'end' },
+  { pt: 'oslo', region: 'oslo', day: 1, days: '1–2', tag: 'D1–2', label: ['奧斯陸', 'Oslo'], dx: 14, dy: 5 },
+  { pt: 'flam', region: 'flam', day: 3, days: '3', tag: 'D3', up: true, label: ['弗洛姆', 'Flåm'], dx: 12, dy: -8 },
+  { pt: 'bergen', region: 'bergen', day: 5, days: '4–5', tag: 'D4–5', label: ['卑爾根', 'Bergen'], dx: -2, dy: 26, anchor: 'middle' },
+  { pt: 'alesund', region: 'alesund', day: 6, days: '6、8', tag: 'D6, D8', up: true, label: ['奧勒松', 'Ålesund'], dx: -6, dy: -13, anchor: 'end' },
+  { pt: 'geiranger', region: 'geiranger', day: 7, days: '7', tag: 'D7', up: true, label: ['蓋朗厄爾', 'Geiranger'], dx: 14, dy: 10 },
+  { pt: 'svolvaer', region: 'lofoten', day: 9, days: '9、11', tag: 'D9, D11', up: true, label: ['斯沃爾韋爾', 'Svolvær'], dx: -6, dy: -13, anchor: 'end' },
+  { pt: 'reine', region: 'lofoten', day: 10, days: '10', tag: 'D10', label: ['Reine', 'Reine'], dx: -13, dy: 8, anchor: 'end' },
+  { pt: 'tromso', region: 'tromso', day: 13, days: '12–14', tag: 'D12–14', up: true, label: ['特羅姆瑟', 'Tromsø'], dx: -13, dy: 0, anchor: 'end' },
 ];
 
 export const CHECKS = [

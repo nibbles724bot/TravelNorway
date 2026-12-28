@@ -65,12 +65,13 @@ main{padding:4px 16px calc(var(--bar) + 36px + env(safe-area-inset-bottom));max-
 .ph{grid-column:1/-1;margin:8px 0 6px}.ph img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:20px;background:var(--sky)}.ph figcaption{font-size:12px;color:var(--soft);padding:4px 4px 0;line-height:1.5}.ph figcaption b{display:block;font-size:13px;color:var(--ink)}.ph a:hover{text-decoration:underline}
 .map{width:100%;height:auto;background:#BFE0EC;border-radius:28px}
 .map text{font-size:17px;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.map .tag text{font-size:13px;fill:#fff;stroke:none;text-anchor:middle}
 .circle path{fill:none;stroke:#4C89A5;stroke-width:1.5;stroke-dasharray:4 5}.circle text{font-size:13px;stroke:#BFE0EC;fill:#27566D}
 .leg{fill:none;stroke-width:3.5;stroke-linecap:round;stroke:var(--ink)}.leg.train{stroke:#2F7350}.leg.boat{stroke:#2B7FB0}.leg.plane{stroke:#5B4BA0;stroke-dasharray:1 7}.leg.car{stroke:#D8463C;stroke-dasharray:9 6}
 .side .leg:not(.on){opacity:.35}.leg.on{stroke-width:6}
 .pin .p{stroke:#fff;stroke-width:3}.pin:hover text{text-decoration:underline}.pin.on .p{stroke:var(--yel);stroke-width:4}
 .mapside h1{font-size:28px;margin:18px 4px 6px}.legend{display:flex;flex-wrap:wrap;gap:4px 18px;padding:0 4px 12px;font-size:15px}.legend li{display:flex;align-items:center;gap:8px}.legend svg{width:36px;height:8px}
-.legs{background:#fff;border-radius:24px;padding:6px 16px}.legs li+li{border-top:1px solid var(--rule)}.legs a{display:flex;align-items:center;gap:12px;padding:10px 0;min-height:56px}.legs span{flex:1}.legs small{display:block}.legs em{font-size:14px;color:var(--soft);white-space:nowrap}
+.legs{background:#fff;border-radius:24px;padding:6px 16px}.legs li+li{border-top:1px solid var(--rule)}.legs a{display:flex;align-items:center;gap:12px;padding:10px 0;min-height:56px}.legs span{flex:1}.legs small{display:block}.legs em{font-size:14px;background:var(--ink);color:#fff;border-radius:99px;padding:1px 10px;white-space:nowrap}
 
 .bud{display:grid;gap:14px;align-items:start}.ctl{background:#fff;border-radius:28px;padding:20px}.ctl h1{font-size:28px;margin-bottom:6px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;min-height:60px;padding:7px 0;border-bottom:1px solid var(--rule)}
